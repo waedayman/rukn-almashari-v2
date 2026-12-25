@@ -144,14 +144,11 @@ export function SiteFooter({ lang }: SiteProps) {
     <footer className="site-footer">
       <div className="footer-main">
         <div className="footer-brand-block">
-          <Link
-            className={isArabic ? "footer-brand" : "footer-brand footer-brand-bilingual"}
-            href={`/${lang}`}
-          >
+          <Link className="footer-brand" href={`/${lang}`}>
             <span className="logo-art-frame footer-logo-frame">
               <Image
                 src="/images/rukn-logo-brown.webp"
-                alt={isArabic ? copy.company : labels.ar.company}
+                alt={copy.company}
                 width={992}
                 height={1005}
                 sizes="116px"
@@ -159,13 +156,7 @@ export function SiteFooter({ lang }: SiteProps) {
               />
             </span>
 
-            {isArabic ? (
-              <span>{copy.company}</span>
-            ) : (
-              <span className="footer-brand-name-en" lang="en" dir="ltr">
-                {copy.company}
-              </span>
-            )}
+            <span>{copy.company}</span>
           </Link>
 
           <p>{copy.footerTagline}</p>
