@@ -755,24 +755,52 @@ html, body, .site-frame { background:var(--limestone)!important; color:var(--dee
 .chat-error button,.chat-message-author,.chat-privacy,.chat-unavailable h3,.chat-unavailable > p,.chat-contact-actions a,.chat-contact-actions a span,.chat-composer textarea::placeholder { color:var(--deep-brown)!important; }
 
 
-/* English footer: raised, compact logo centred beside the company name. */
-.site-frame[dir="ltr"] .site-footer .footer-brand {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-block-start: -13px;
-}
-.site-frame[dir="ltr"] .site-footer .footer-brand .footer-logo-frame {
-  width: 72px !important;
-  height: 73px !important;
-  flex: 0 0 72px !important;
-  margin: 0;
-  align-self: center;
-}
-.site-frame[dir="ltr"] .site-footer .footer-brand > span:last-child {
+/* English footer: align the English name with the original logo's Arabic wordmark. */
+.site-frame[dir="ltr"] .site-footer .footer-brand-block {
   min-width: 0;
-  margin-block-start: 0;
+}
+.site-frame[dir="ltr"] .site-footer .footer-brand-bilingual {
+  display: grid;
+  grid-template-columns: clamp(90px, 8vw, 112px) minmax(0, 1fr);
+  align-items: end;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  margin-block-start: -40px;
+}
+.site-frame[dir="ltr"] .site-footer .footer-brand-bilingual .footer-logo-frame {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  align-self: start;
+  width: clamp(90px, 8vw, 112px) !important;
+  height: clamp(91px, 8.1vw, 114px) !important;
+  flex: none !important;
+  margin: 0;
+}
+.site-frame[dir="ltr"] .site-footer .footer-brand-bilingual::before {
+  top: 46px;
+  inset-inline-start: 0;
+}
+.site-frame[dir="ltr"] .site-footer .footer-brand-name-en {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  margin-block-end: 1px;
+  min-width: 0;
+  font-size: clamp(12px, 1.05vw, 15px);
+  font-weight: 700;
   line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+@media (max-width: 720px) {
+  .site-frame[dir="ltr"] .site-footer .footer-brand-bilingual {
+    margin-block-start: -22px;
+  }
+  .site-frame[dir="ltr"] .site-footer .footer-brand-name-en {
+    font-size: 14px;
+  }
 }
 
 
@@ -849,4 +877,11 @@ html, body, .site-frame { background:var(--limestone)!important; color:var(--dee
   .site-frame .v2-cinematic-hero .hero-intro {
     overflow-wrap: anywhere;
   }
+}
+
+
+/* English header: match the footer's alignment with the logo's Arabic wordmark. */
+.site-frame[dir="ltr"] .site-header .brand > .brand-name {
+  align-self: flex-end !important;
+  margin-block-end: 1px !important;
 }
