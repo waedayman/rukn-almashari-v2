@@ -301,7 +301,7 @@ export type ServicePageContent = {
   overviewTitle: string;
   overview: string;
   workTitle: string;
-  work: string[];
+  work: [string, string, string, string, string, string];
   equipmentTitle: string;
   equipment: string;
 };
@@ -327,7 +327,8 @@ export const serviceContent: Record<
         "التصميم والتخطيط الهندسي للمسابح",
         "الإنشاء والعزل المائي وأعمال التشطيب",
         "أنظمة الترشيح والتدوير والمضخات ومعالجة المياه",
-        "التوريد والتركيب والصيانة والتشغيل",
+        "توريد وتركيب معدات المسابح",
+        "الصيانة والتشغيل",
         "الترميم والتجديد وقطع الغيار",
       ],
       equipmentTitle: "التجهيزات والعناية",
@@ -347,9 +348,10 @@ export const serviceContent: Record<
         "تختلف متطلبات الساونا الجافة عن غرف البخار، لذا ندرس مساحة الغرفة وظروفها قبل تحديد أنظمة التسخين أو توليد البخار والتحكم. يشمل العمل تجهيز الغرفة وتركيب المكونات ومراجعة الوصول إليها لأغراض الصيانة.",
       workTitle: "الخدمات ضمن هذا المجال",
       work: [
-        "تصميم غرف الساونا والبخار وتجهيز المساحات",
-        "تنفيذ وتركيب المعدات وأنظمة التحكم",
+        "تصميم غرف الساونا والبخار",
+        "تجهيز المساحات وتنفيذ أعمال التركيب",
         "توريد معدات التسخين والبخار بحسب نطاق المشروع",
+        "تركيب أنظمة التحكم",
         "الصيانة والتشغيل واستبدال المكونات",
         "الإكسسوارات وقطع الغيار ذات الصلة",
       ],
@@ -372,7 +374,8 @@ export const serviceContent: Record<
       work: [
         "تخطيط وتصميم مساحات الجاكوزي والسبا",
         "أعمال الإنشاء والتنفيذ",
-        "توريد وتركيب معدات التدوير والعلاج المائي وأنظمة التحكم",
+        "توريد وتركيب معدات التدوير والعلاج المائي",
+        "تجهيز وتركيب أنظمة التحكم",
         "الصيانة والتشغيل",
         "الإكسسوارات وقطع الغيار ذات الصلة",
       ],
@@ -395,7 +398,8 @@ export const serviceContent: Record<
       work: [
         "تصميم النوافير والشلالات",
         "أعمال الإنشاء والتنفيذ",
-        "توريد وتركيب المضخات وأنظمة الترشيح والإضاءة",
+        "توريد وتركيب المضخات وأنظمة الترشيح",
+        "توريد وتركيب أنظمة الإضاءة",
         "الصيانة والتشغيل",
         "المعدات والإكسسوارات وقطع الغيار",
       ],
@@ -442,7 +446,8 @@ export const serviceContent: Record<
       work: [
         "الفحص ومراجعة حالة العناصر القائمة",
         "الصيانة الوقائية والتصحيحية",
-        "الإصلاح والترميم والتجديد",
+        "إصلاح العناصر والمكونات القائمة",
+        "الترميم والتجديد",
         "تحديث المعدات وتوريد وتركيب المكونات بحسب نطاق المشروع",
         "التشغيل والصيانة المتفق عليها",
       ],
@@ -464,7 +469,8 @@ export const serviceContent: Record<
       workTitle: "فئات يمكن الاستفسار عنها",
       work: [
         "المضخات وأنظمة الترشيح والتدوير",
-        "أنظمة التحكم والإضاءة",
+        "أنظمة التحكم",
+        "أنظمة الإضاءة",
         "معدات التسخين والبخار",
         "الإكسسوارات ذات الصلة بالخدمات",
         "قطع الغيار وفق التوافق والتوفر",
@@ -491,7 +497,8 @@ export const serviceContent: Record<
         "Pool design and engineering planning",
         "Construction, waterproofing and finishes",
         "Filtration, circulation, pumps and water treatment",
-        "Supply, installation, maintenance and operation",
+        "Supply and installation of pool equipment",
+        "Maintenance and operation",
         "Renovation, upgrades and spare parts",
       ],
       equipmentTitle: "Equipment and care",
@@ -513,7 +520,8 @@ export const serviceContent: Record<
       work: [
         "Sauna and steam-room design",
         "Space preparation and installation",
-        "Heating and steam equipment and controls",
+        "Heating and steam equipment supply",
+        "Control system installation",
         "Maintenance, operation and component replacement",
         "Related accessories and spare parts",
       ],
@@ -536,7 +544,8 @@ export const serviceContent: Record<
       work: [
         "Jacuzzi and spa planning and design",
         "Construction and implementation",
-        "Supply and installation of circulation, hydrotherapy equipment and controls",
+        "Supply and installation of circulation and hydrotherapy equipment",
+        "Control system setup and installation",
         "Maintenance and operation",
         "Related accessories and spare parts",
       ],
@@ -559,7 +568,8 @@ export const serviceContent: Record<
       work: [
         "Fountain and water-feature design",
         "Construction and implementation",
-        "Pumps, filtration and lighting supply and installation",
+        "Supply and installation of pumps and filtration systems",
+        "Supply and installation of lighting systems",
         "Maintenance and operation",
         "Equipment, accessories and spare parts",
       ],
@@ -606,7 +616,8 @@ export const serviceContent: Record<
       work: [
         "Inspection of existing features",
         "Preventive and corrective maintenance",
-        "Repairs, renovation and restoration",
+        "Repairs of existing features and components",
+        "Renovation and restoration",
         "Supply, installation and upgrades of components within scope",
         "Operation and ongoing care as agreed",
       ],
@@ -628,7 +639,8 @@ export const serviceContent: Record<
       workTitle: "Categories to enquire about",
       work: [
         "Pumps, filtration and circulation systems",
-        "Controls and lighting",
+        "Control systems",
+        "Lighting systems",
         "Heating and steam equipment",
         "Accessories related to the services",
         "Spare parts subject to compatibility and availability",

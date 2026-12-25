@@ -753,3 +753,24 @@ html, body, .site-frame { background:var(--limestone)!important; color:var(--dee
 .chat-send-button:disabled { background:var(--desert-sand)!important;color:var(--deep-brown)!important;opacity:.65; }
 .chat-error,.chat-unavailable-mark { background:var(--desert-sand)!important;color:var(--deep-brown)!important;border-color:var(--bronze)!important; }
 .chat-error button,.chat-message-author,.chat-privacy,.chat-unavailable h3,.chat-unavailable > p,.chat-contact-actions a,.chat-contact-actions a span,.chat-composer textarea::placeholder { color:var(--deep-brown)!important; }
+
+
+/* English footer: raised, compact logo centred beside the company name. */
+.site-frame[dir="ltr"] .site-footer .footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-block-start: -13px;
+}
+.site-frame[dir="ltr"] .site-footer .footer-brand .footer-logo-frame {
+  width: 72px !important;
+  height: 73px !important;
+  flex: 0 0 72px !important;
+  margin: 0;
+  align-self: center;
+}
+.site-frame[dir="ltr"] .site-footer .footer-brand > span:last-child {
+  min-width: 0;
+  margin-block-start: 0;
+  line-height: 1.45;
+}
