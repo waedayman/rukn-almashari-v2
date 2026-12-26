@@ -804,7 +804,7 @@ html, body, .site-frame { background:var(--limestone)!important; color:var(--dee
 }
 
 
-/* Mobile branding: show the full company name beside its mark in both languages. */
+/* Mobile overflow safeguards; header and menu use the original V2 layout. */
 @media (max-width: 980px) {
   html {
     -webkit-text-size-adjust: 100%;
@@ -814,57 +814,6 @@ html, body, .site-frame { background:var(--limestone)!important; color:var(--dee
     width: 100%;
     min-width: 0;
     max-width: 100%;
-  }
-  .site-frame .site-header .header-inner {
-    display: flex !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    min-height: 82px !important;
-    height: auto !important;
-    max-height: none !important;
-    padding: 8px clamp(10px, 3vw, 16px) !important;
-    gap: 10px !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-  }
-  .site-frame .site-header .brand {
-    flex: 1 1 0 !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    gap: 8px !important;
-    align-items: center !important;
-    justify-content: flex-start;
-  }
-  .site-frame[dir="ltr"] .site-header .brand {
-    justify-content: flex-end;
-  }
-  .site-frame .site-header .brand-logo-frame {
-    width: clamp(52px, 15vw, 64px) !important;
-    height: clamp(53px, 15.2vw, 65px) !important;
-    flex: 0 0 clamp(52px, 15vw, 64px) !important;
-  }
-  .site-frame .site-header .brand-name {
-    display: block !important;
-    flex: 0 1 auto;
-    min-width: 0;
-    max-width: 180px;
-    margin: 0 !important;
-    font-size: clamp(11px, 3.2vw, 13px) !important;
-    line-height: 1.35 !important;
-    white-space: normal !important;
-    overflow-wrap: anywhere;
-    text-align: start;
-  }
-  .site-frame .site-header .rukn-mobile-menu {
-    display: block !important;
-    flex: 0 0 auto !important;
-    margin: 0 !important;
-  }
-  .site-frame .site-header .rukn-menu-button {
-    width: 44px;
-    height: 44px;
-    flex-shrink: 0;
   }
   .site-frame .v2-cinematic-hero .hero-content,
   .site-frame .v2-cinematic-hero .cinematic-headline,
