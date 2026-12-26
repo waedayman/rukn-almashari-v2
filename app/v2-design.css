@@ -755,11 +755,11 @@ html, body, .site-frame { background:var(--limestone)!important; color:var(--dee
 .chat-error button,.chat-message-author,.chat-privacy,.chat-unavailable h3,.chat-unavailable > p,.chat-contact-actions a,.chat-contact-actions a span,.chat-composer textarea::placeholder { color:var(--deep-brown)!important; }
 
 
-/* English footer: align the English name with the original logo's Arabic wordmark. */
-.site-frame[dir="ltr"] .site-footer .footer-brand-block {
+/* Both footers: align the localized name with the original logo's Arabic wordmark. */
+.site-frame .site-footer .footer-brand-block {
   min-width: 0;
 }
-.site-frame[dir="ltr"] .site-footer .footer-brand-bilingual {
+.site-frame .site-footer .footer-brand-bilingual {
   display: grid;
   grid-template-columns: clamp(90px, 8vw, 112px) minmax(0, 1fr);
   align-items: end;
@@ -768,7 +768,7 @@ html, body, .site-frame { background:var(--limestone)!important; color:var(--dee
   min-width: 0;
   margin-block-start: -40px;
 }
-.site-frame[dir="ltr"] .site-footer .footer-brand-bilingual .footer-logo-frame {
+.site-frame .site-footer .footer-brand-bilingual .footer-logo-frame {
   grid-column: 1;
   grid-row: 1;
   justify-self: start;
@@ -778,11 +778,11 @@ html, body, .site-frame { background:var(--limestone)!important; color:var(--dee
   flex: none !important;
   margin: 0;
 }
-.site-frame[dir="ltr"] .site-footer .footer-brand-bilingual::before {
+.site-frame .site-footer .footer-brand-bilingual::before {
   top: 46px;
   inset-inline-start: 0;
 }
-.site-frame[dir="ltr"] .site-footer .footer-brand-name-en {
+.site-frame .site-footer .footer-brand-name {
   grid-column: 2;
   grid-row: 1;
   align-self: end;
@@ -795,10 +795,10 @@ html, body, .site-frame { background:var(--limestone)!important; color:var(--dee
   text-align: start;
 }
 @media (max-width: 720px) {
-  .site-frame[dir="ltr"] .site-footer .footer-brand-bilingual {
+  .site-frame .site-footer .footer-brand-bilingual {
     margin-block-start: -22px;
   }
-  .site-frame[dir="ltr"] .site-footer .footer-brand-name-en {
+  .site-frame .site-footer .footer-brand-name {
     font-size: 14px;
   }
 }
