@@ -197,7 +197,7 @@ export function SiteFooter({ lang }: SiteProps) {
           >
             {copy.whatsapp}
             {contactDetails.whatsapp && (
-              <span dir="ltr"> — {contactDetails.whatsapp}</span>
+              <>: <span dir="ltr">{contactDetails.whatsapp}</span></>
             )}
           </a>
 

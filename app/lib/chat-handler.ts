@@ -179,17 +179,31 @@ function isAmbiguousMessage(message: string): boolean {
 }
 
 function writtenLanguage(message: string): ChatLanguage | null {
-  const arabicWords =
-    message.match(/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]+/gu) ?? [];
-  const englishWords = message.match(/[A-Za-z]+/g) ?? [];
+  // Ignore digits and punctuation when detecting the customer's language.
+  // A bilingual phrase such as "رقم WhatsApp" still reads as Arabic.
+  const words = message.match(/\p{L}+/gu) ?? [];
+  const arabicWords = words.filter((word) => /\p{Script=Arabic}/u.test(word));
+  const englishWords = words.filter((word) => /\p{Script=Latin}/u.test(word));
 
-  if (arabicWords.length && englishWords.length) {
-    if (arabicWords.length === englishWords.length) return null;
-    return arabicWords.length > englishWords.length ? "ar" : "en";
-  }
-  if (arabicWords.length) return "ar";
+  if (arabicWords.length && arabicWords.length >= englishWords.length) return "ar";
   if (englishWords.length) return "en";
   return null;
+}
+
+// Normalize displayed numerals after generation in both Gemini and guide mode.
+// Never change the actual values, URL targets or email addresses.
+export function formatReplyNumbers(text: string, language: ChatLanguage): string {
+  const ascii = "0123456789";
+  const arabic = "٠١٢٣٤٥٦٧٨٩";
+  const persian = "۰۱۲۳۴۵۶۷۸۹";
+  return text.replace(
+    /https?:\/\/[^\s<>()]+|www\.[^\s<>()]+|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|[0-9٠-٩۰-۹]/gi,
+    (part) => {
+      if (part.length !== 1) return part;
+      const digit = Math.max(ascii.indexOf(part), arabic.indexOf(part), persian.indexOf(part));
+      return digit < 0 ? part : (language === "ar" ? arabic : ascii)[digit];
+    },
+  );
 }
 
 export function selectResponseLanguage(
@@ -336,7 +350,7 @@ export async function handleChatRequest(
         }
         if (limit.status !== "allowed") return null;
       }
-      const reply = dependencies.guide(input).text.trim();
+      const reply = formatReplyNumbers(dependencies.guide(input).text.trim(), input.responseLanguage);
       if (reply) dependencies.onGuide?.(reason);
       return reply ? jsonResponse(200, { reply, mode: "guide" }) : null;
     }
@@ -379,7 +393,7 @@ export async function handleChatRequest(
       return jsonResponse(502, { error: reason });
     }
 
-    return jsonResponse(200, { reply, mode: "gemini" });
+    return jsonResponse(200, { reply: formatReplyNumbers(reply, input.responseLanguage), mode: "gemini" });
   } catch (error) {
     if (error instanceof RequestError) {
       const headers =

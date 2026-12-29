@@ -34,8 +34,8 @@ export async function generateGeminiReply(
     config: {
       systemInstruction: `${COMPANY_SYSTEM_INSTRUCTION}\n\n${
         input.responseLanguage === "ar"
-          ? "MANDATORY RESPONSE LANGUAGE: Arabic (العربية). Write the entire answer in Arabic; do not answer in English. يجب أن تكون الإجابة كاملة باللغة العربية. Keep official company names and contact details exactly as supplied."
-          : "MANDATORY RESPONSE LANGUAGE: English. Write the entire answer in English; do not answer in Arabic. Keep official company names and contact details exactly as supplied."
+          ? "MANDATORY RESPONSE LANGUAGE: Arabic (العربية). Write the entire answer in Arabic; do not answer in English. يجب أن تكون الإجابة كاملة باللغة العربية. Keep official company names and the numerical values of contact details exactly as supplied. Display all human-readable numbers in Arabic-Indic digits (٠١٢٣٤٥٦٧٨٩), including phone and registration numbers. Keep phone digits in dialing order and URLs and email addresses unchanged."
+          : "MANDATORY RESPONSE LANGUAGE: English. Write the entire answer in English; do not answer in Arabic. Keep official company names and the numerical values of contact details exactly as supplied. Display all human-readable numbers using Western digits (0123456789), including phone and registration numbers. Keep phone digits in dialing order and URLs and email addresses unchanged."
       }\nThis server-selected language follows the customer's latest message or explicit language request, regardless of the website interface language. For ambiguous messages, it follows recent conversation language and uses the interface language only as a last resort. Do not translate the customer's message.`,
       temperature: 0.3,
       maxOutputTokens: 700,

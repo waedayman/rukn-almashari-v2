@@ -37,6 +37,14 @@ function isChatErrorCode(value: unknown): value is ChatErrorCode {
   );
 }
 
+// Isolate numeric sequences so phone-number groups and the leading + keep
+// their dialing order in right-to-left Arabic replies.
+function formatNumericText(text: string, keyPrefix: string) {
+  return text.split(/(\+?[0-9٠-٩۰-۹]+(?:[ .:/-][0-9٠-٩۰-۹]+)*)/g).map((part, index) =>
+    index % 2 === 1 ? <bdo dir="ltr" key={`${keyPrefix}-number-${index}`}>{part}</bdo> : part,
+  );
+}
+
 function formatInline(text: string, keyPrefix: string) {
   const tokenPattern =
     /\[[^\]]+\]\(https?:\/\/[^)\s]+\)|\*\*[^*\n]+\*\*|__[^_\n]+__|`[^`\n]+`|\*[^*\n]+\*|_[^_\n]+_/g;
@@ -46,7 +54,7 @@ function formatInline(text: string, keyPrefix: string) {
 
   for (let index = 0; index < parts.length; index += 1) {
     const part = parts[index];
-    if (part) nodes.push(part.replace(/[*_`~]/g, ""));
+    if (part) nodes.push(...formatNumericText(part.replace(/[*_`~]/g, ""), `${keyPrefix}-plain-${index}`));
     const token = tokens[index];
     if (!token) continue;
     const key = `${keyPrefix}-${index}`;
@@ -54,7 +62,7 @@ function formatInline(text: string, keyPrefix: string) {
     if (link) {
       nodes.push(
         <a href={link[2]} key={key} target="_blank" rel="noreferrer">
-          {link[1]}
+          {formatNumericText(link[1], key)}
         </a>,
       );
       continue;
@@ -63,18 +71,18 @@ function formatInline(text: string, keyPrefix: string) {
       (token.startsWith("**") && token.endsWith("**")) ||
       (token.startsWith("__") && token.endsWith("__"))
     ) {
-      nodes.push(<strong key={key}>{token.slice(2, -2)}</strong>);
+      nodes.push(<strong key={key}>{formatNumericText(token.slice(2, -2), key)}</strong>);
       continue;
     }
     if (token.startsWith("`") && token.endsWith("`")) {
-      nodes.push(<code key={key}>{token.slice(1, -1)}</code>);
+      nodes.push(<code key={key}>{formatNumericText(token.slice(1, -1), key)}</code>);
       continue;
     }
     if (
       (token.startsWith("*") && token.endsWith("*")) ||
       (token.startsWith("_") && token.endsWith("_"))
     ) {
-      nodes.push(<em key={key}>{token.slice(1, -1)}</em>);
+      nodes.push(<em key={key}>{formatNumericText(token.slice(1, -1), key)}</em>);
       continue;
     }
   }
@@ -106,7 +114,7 @@ function AssistantReply({ text }: { text: string }) {
       flushList();
       continue;
     }
-    const item = line.match(/^(?:[-*+]|\d+[.)])\s+(.+)$/);
+    const item = line.match(/^(?:[-*+]|[0-9٠-٩۰-۹]+[.)])\s+(.+)$/);
     if (item) {
       listItems.push(item[1]);
       continue;
@@ -120,19 +128,19 @@ function AssistantReply({ text }: { text: string }) {
   flushList();
 
   return (
-    <div className="chat-formatted-reply">
+    <div className="chat-formatted-reply" dir="auto">
       {blocks.map((block, index) =>
         block.type === "list" ? (
           <ul key={`list-${index}`}>
             {block.items.map((item, itemIndex) => (
-              <li key={`list-${index}-${itemIndex}`}>
+              <li dir="auto" key={`list-${index}-${itemIndex}`}>
                 {formatInline(item, `list-${index}-${itemIndex}`)}
               </li>
             ))}
           </ul>
         ) : (
-          <p key={`paragraph-${index}`}>
-            {formatInline(block.lines.join(" "), `paragraph-${index}`)}
+          <p dir="auto" key={`paragraph-${index}`}>
+            {formatInline(block.lines.join("\n"), `paragraph-${index}`)}
           </p>
         ),
       )}
@@ -412,7 +420,7 @@ export function ChatWidget({
                       {message.role === "assistant" ? (
                         <AssistantReply text={message.content} />
                       ) : (
-                        <p>{message.content}</p>
+                        <p dir="auto">{message.content}</p>
                       )}
                     </div>
                   </article>
