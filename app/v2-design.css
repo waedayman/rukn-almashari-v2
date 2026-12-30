@@ -905,3 +905,105 @@ html, body, .site-frame { background:var(--limestone)!important; color:var(--dee
     height: 44px;
   }
 }
+
+
+/* Homepage only: quick contact over the pool in the same physical corner
+   for Arabic and English; the existing hero content stays in place. */
+.locale-root .hero-contact-icons {
+  position: absolute;
+  right: clamp(24px, 5vw, 100px);
+  bottom: 112px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  direction: ltr;
+}
+.locale-root .hero-contact-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid var(--bronze);
+  border-radius: 50%;
+  background: var(--desert-sand);
+  color: var(--deep-brown);
+  box-shadow: 0 4px 16px rgba(48, 39, 31, .24);
+  text-decoration: none;
+  transition: background-color .15s ease, transform .15s ease;
+}
+.locale-root .hero-contact-icon svg {
+  display: block;
+  width: 25px;
+  height: 25px;
+}
+.locale-root .hero-contact-icon:hover {
+  background: var(--limestone);
+  transform: translateY(-2px);
+}
+.locale-root .hero-contact-icon:focus-visible {
+  outline: 2px solid var(--limestone);
+  outline-offset: 3px;
+}
+@media (max-width: 980px) {
+  .locale-root .hero-contact-icons {
+    position: static;
+    width: max-content;
+    margin: 22px 0 0 auto;
+    flex-direction: row;
+    gap: 10px;
+  }
+  .locale-root .hero-contact-icon {
+    width: 46px;
+    height: 46px;
+  }
+  .locale-root .hero-contact-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.locale-root .hero-contact-icon[href^="https://wa.me/"] {
+  background: #25D366;
+  border-color: #25D366;
+  color: #FFFFFF;
+}
+
+.locale-root .hero-contact-icon[href^="https://wa.me/"]:hover {
+  background: #1DA851;
+  border-color: #1DA851;
+}
+
+.locale-root .hero-contact-icon[href^="https://wa.me/"] {
+  background: #25D366;
+  border-color: #25D366;
+  color: #FFFFFF;
+}
+
+.locale-root .hero-contact-icon[href^="https://wa.me/"]:hover {
+  background: #1DA851;
+  border-color: #1DA851;
+}
+
+.locale-root > .hero-contact-icons {
+    position: fixed;
+    right: 24px;
+    bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+    z-index: 79;
+    margin: 0;
+    width: max-content;
+    flex-direction: column;
+}
+
+.locale-root .hero-contact-icon[href^="https://wa.me/"] {
+    background: #25D366;
+    border-color: #25D366;
+    color: #FFFFFF;
+}
+
+@media (max-width: 600px) {
+    .locale-root > .hero-contact-icons {
+        right: 12px;
+        bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    }
+}
